@@ -5,10 +5,15 @@ on:
     branches: [main]
 
 jobs:
-  deploy:
-    name: Deploy
+  e2e:
+    name: E2E tests
     runs-on: ubuntu-latest
-    environment: production
+    timeout-minutes: 20
+    # Microsoft's Playwright image comes with the browsers and the system packages they need,
+    # so this job installs nothing from apt. Keep the tag in step with @playwright/test in
+    # pnpm-lock.yaml: Renovate updates both in one PR (see the "playwright" rule in renovate.json).
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -16,10 +21,48 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
 
-      - name: Install pnpm
-        run: npm i -g pnpm
+      # Installs the pnpm version in package.json's packageManager field, the same as ci.yml
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check Playwright browsers
+        # Does nothing while the image matches @playwright/test. If they ever drift apart, this
+        # downloads the matching browser from Playwright's CDN. No --with-deps: the image already
+        # has the system packages.
+        run: pnpm exec playwright install chromium
+
+      - name: Run E2E tests
+        run: pnpm run test:e2e
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    environment: production
+    needs: e2e
+    # Longer than the test jobs: stopping an SST deploy part-way can leave its state locked
+    timeout-minutes: 30
+    # One deploy at a time. Two at once fail with SST's "concurrent update" lock, which happens
+    # when Renovate merges PRs in quick succession. A newer waiting deploy replaces an older one.
+    concurrency:
+      group: sst-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      # Installs the pnpm version in package.json's packageManager field, the same as ci.yml
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Force Git to use HTTPS for github.com
         # some packages in the pnpm lockfile reference git@github.com:... which
@@ -30,10 +73,7 @@ jobs:
           git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
+        run: pnpm install --frozen-lockfile
 
       - name: Ensure SST platform types exist
         run: |
@@ -56,9 +96,6 @@ jobs:
 
       - name: Type check
         run: pnpm exec astro check --minimumSeverity warning
-
-      - name: Run E2E tests
-        run: pnpm run test:e2e
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2

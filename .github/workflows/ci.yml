@@ -10,6 +10,7 @@ jobs:
   build:
     name: Lint & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -18,15 +19,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
 
+      # Installs the pnpm version in package.json's packageManager field
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 8
+        uses: pnpm/action-setup@v4
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        # Fail if pnpm-lock.yaml is out of date, so CI tests exactly the versions in the lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Check formatting (Prettier)
         run: pnpm format:check
