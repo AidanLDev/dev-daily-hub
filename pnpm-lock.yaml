@@ -15,7 +15,7 @@ importers:
         specifier: ^7.4.0
         version: 7.4.0
       '@astrojs/mdx':
-        specifier: ^8.2.0
+        specifier: ^8.2.1
         version: 8.2.1(@astrojs/markdown-remark@7.4.0)(@astrojs/markdown-satteri@0.5.1)(astro@7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(yaml@2.9.1))
       '@astrojs/partytown':
         specifier: ^2.1.9
@@ -27,19 +27,19 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@iconify-json/tabler':
-        specifier: ^1.2.53
+        specifier: ^1.2.54
         version: 1.2.54
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
       '@sentry/astro':
-        specifier: ^11.28.0
+        specifier: ^11.29.0
         version: 11.29.0(astro@7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(yaml@2.9.1))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       astro:
-        specifier: ^7.5.2
+        specifier: ^7.5.3
         version: 7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(jiti@2.7.0)(yaml@2.9.1)
       astro-icon:
         specifier: ^1.2.0
@@ -82,10 +82,10 @@ importers:
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
       '@typescript-eslint/eslint-plugin':
-        specifier: ^8.76.0
+        specifier: ^8.77.0
         version: 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/parser':
-        specifier: ^8.76.0
+        specifier: ^8.77.0
         version: 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       astro-eslint-parser:
         specifier: ^3.2.0
@@ -124,7 +124,7 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       typescript-eslint:
-        specifier: ^8.76.0
+        specifier: ^8.77.0
         version: 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
 
 packages:
