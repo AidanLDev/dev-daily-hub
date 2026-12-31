@@ -29,15 +29,15 @@
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@iconify-json/tabler": "^1.2.53",
+    "@iconify-json/tabler": "^1.2.54",
     "@resvg/resvg-js": "^2.6.2",
-    "@sentry/astro": "^11.28.0",
+    "@sentry/astro": "^11.29.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "astro-icon": "^1.2.0",
     "astro-pagefind": "^2.0.1",
     "astro-sst": "3.1.4",
@@ -53,8 +53,8 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.20",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "astro-eslint-parser": "^3.2.0",
     "constructs": "10.8.1",
     "eslint": "^10.17.0",
@@ -67,7 +67,7 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "sst-linux-x64": "^4.17.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "vscode-html-languageservice": "5.6.2"
